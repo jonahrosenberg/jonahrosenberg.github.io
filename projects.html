@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jonah Rosenberg</title>
+<meta name="description" content="Jonah Rosenberg — Data Science & Pure Mathematics at Northwestern University.">
+<link rel="stylesheet" href="site.css">
+<style>
+  .hero { padding: 72px 0 64px; }
+  .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: center; }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 5.6vw, 70px);
+    line-height: 1.03; letter-spacing: -0.02em; margin: 26px 0 26px;
+  }
+  .hero .lede { font-size: 18px; line-height: 1.62; color: var(--ink-2); max-width: 470px; margin-bottom: 34px; }
+  .hero-cta { display: flex; gap: 18px; align-items: center; }
+  .hero-photo { position: relative; }
+  .hero-photo img { width: 100%; height: 460px; object-fit: cover; object-position: 50% 16%; border-radius: 4px; }
+  .hero-photo .cap { font-family: var(--mono); font-size: 11px; color: var(--soft); margin-top: 12px; letter-spacing: 0.04em; }
+
+  .facts { display: flex; gap: 40px; flex-wrap: wrap; padding: 30px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .fact .v { font-family: var(--serif); font-size: 30px; line-height: 1; }
+  .fact .k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-top: 8px; }
+
+  .elsewhere { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; }
+  .elsewhere h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -0.01em; line-height: 1.1; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .hero-photo img { height: 380px; }
+    .elsewhere { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="wm" href="index.html">Jonah <b>Rosenberg</b></a>
+      <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="awards.html">Awards</a>
+        <a href="contact.html">Contact</a>
+        <a href="assets/Jonah-Rosenberg-Resume.pdf" target="_blank" class="btn-pill">Résumé ↓</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow reveal">Data Science · Pure Mathematics</div>
+        <h1 class="reveal d1">I turn messy data into <em>decisions</em> people can trust.</h1>
+        <p class="lede reveal d2">I'm Jonah — a senior at Northwestern studying Data Science and Pure Mathematics. I've spent two summers building forecasting and operations models at American Airlines, co-authored a published study in human genetics, and I teach math and data science to fellow students.</p>
+        <div class="hero-cta reveal d3">
+          <a href="projects.html" class="btn">View my work</a>
+          <a href="contact.html" class="link-u">Get in touch</a>
+        </div>
+      </div>
+      <div class="hero-photo reveal d2">
+        <img src="assets/jonah-portrait.jpg" alt="Jonah Rosenberg">
+        <div class="cap">Evanston, IL · from Pittsburgh, PA</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FACTS -->
+  <section class="wrap">
+    <div class="facts">
+      <div class="fact"><div class="v">3.97</div><div class="k">GPA / 4.0</div></div>
+      <div class="fact"><div class="v">7 / 7</div><div class="k">Dean's List quarters</div></div>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-label">Selected work</div>
+      <a class="idx-row" href="projects.html">
+        <span class="n">01</span>
+        <span class="t">Predicting Departure Delays at CLT
+          <span>Forecasting models that beat the baseline by ~26 minutes in RMSE — predicting delays weeks in advance.</span>
+        </span>
+        <span class="m">Data Science<br>2025</span>
+      </a>
+      <a class="idx-row" href="projects.html">
+        <span class="n">02</span>
+        <span class="t">Access to Care in Gaucher Disease
+          <span>Statistical analysis of patient survey data, published in <em>Molecular Genetics and Metabolism</em>.</span>
+        </span>
+        <span class="m">Publication<br>2024</span>
+      </a>
+      <a class="idx-row" href="projects.html">
+        <span class="n">03</span>
+        <span class="t">A Deep Dive in Combinatorics
+          <span>Generating functions and their reach across mathematics — Northwestern Directed Reading Program.</span>
+        </span>
+        <span class="m">Pure Math<br>2024</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>Jonah Rosenberg</h3>
+          <p class="tagline">Data Science &amp; Pure Mathematics at Northwestern University. Building models that make sense of messy data.</p>
+        </div>
+        <div class="col">
+          <div class="col-h">Pages</div>
+          <a href="about.html">About</a>
+          <a href="experience.html">Experience</a>
+          <a href="projects.html">Projects</a>
+          <a href="awards.html">Awards</a>
+        </div>
+        <div class="col">
+          <div class="col-h">Elsewhere</div>
+          <a href="mailto:jonahrosenberg2027@u.northwestern.edu">Email</a>
+          <a href="https://www.linkedin.com/in/jonah-rosenberg-abb2a2299/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/jonahrosenberg" target="_blank">GitHub</a>
+          <a href="assets/Jonah-Rosenberg-Resume.pdf" target="_blank">Résumé (PDF)</a>
+        </div>
+      </div>
+      <div class="colophon">
+        <span>© 2026 Jonah Rosenberg</span>
+        <span>Evanston, Illinois</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

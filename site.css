@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Jonah Rosenberg</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  .proj {
+    display: grid; grid-template-columns: 250px 1fr; gap: 44px;
+    padding: 52px 0; border-top: 1px solid var(--line);
+  }
+  .proj:last-child { border-bottom: 1px solid var(--line); }
+  .proj-side .num { font-family: var(--mono); font-size: 13px; color: var(--soft); }
+  .proj-side .cat { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin-top: 14px; }
+  .proj-side .venue { font-size: 14px; color: var(--soft); margin-top: 10px; line-height: 1.5; }
+  .proj-side .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .proj-side .tags span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em; color: var(--soft); border: 1px solid var(--line-2); padding: 4px 10px; border-radius: 999px; }
+  .proj-main h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.015em; line-height: 1.1; }
+  .proj-main p { color: var(--ink-2); font-size: 16.5px; line-height: 1.65; margin-top: 18px; max-width: 640px; }
+  .proj-main .links { display: flex; gap: 22px; align-items: center; margin-top: 26px; flex-wrap: wrap; }
+  .proj-main .links a { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.04em; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-2); padding-bottom: 3px; transition: border-color .2s; }
+  .proj-main .links a:hover { border-color: var(--ink); }
+  @media (max-width: 860px) {
+    .proj { grid-template-columns: 1fr; gap: 18px; padding: 38px 0; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="wm" href="index.html">Jonah <b>Rosenberg</b></a>
+      <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="awards.html">Awards</a>
+        <a href="contact.html">Contact</a>
+        <a href="assets/Jonah-Rosenberg-Resume.pdf" target="_blank" class="btn-pill">Résumé ↓</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-head">
+    <div class="wrap">
+      <div class="eyebrow">Projects &amp; Publications</div>
+      <h1>Things I've<br>built and proven.</h1>
+      <p class="sub">Forecasting models, a peer-reviewed study, and a deep dive into pure mathematics — work spanning data science, statistics, and theory.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+
+      <article class="proj">
+        <div class="proj-side">
+          <div class="num">01</div>
+          <div class="cat">Data Science</div>
+          <div class="venue">Northwestern Data Science Department<br>Jan – Mar 2025</div>
+          <div class="tags"><span>R</span><span>Regression</span><span>Forecasting</span></div>
+        </div>
+        <div class="proj-main">
+          <h2>Predicting Departure Delays at CLT</h2>
+          <p>Built predictive models to forecast flight delays at Charlotte Douglas (CLT), outperforming the baseline by roughly 26 minutes in RMSE. By comparing models trained on real-time versus pre-scheduled data, the project demonstrated that meaningful delay prediction is feasible weeks in advance.</p>
+          <div class="links">
+            <a href="https://github.com/jonahrosenberg/clt-aa-regression-analysis" target="_blank">View on GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-side">
+          <div class="num">02</div>
+          <div class="cat">Statistics · Publication</div>
+          <div class="venue">Molecular Genetics and Metabolism<br>Jun 2024 – Feb 2025</div>
+          <div class="tags"><span>Statistics</span><span>Survey analysis</span><span>Healthcare</span></div>
+        </div>
+        <div class="proj-main">
+          <h2>Access to Care in Gaucher Disease Types II &amp; III</h2>
+          <p>Analyzed survey data from patients with Type II and III Gaucher disease to surface statistically significant trends in their challenges accessing care. Translated those insights into data-driven recommendations for improving care accessibility and effectiveness — published in <em>Molecular Genetics and Metabolism</em>.</p>
+          <div class="links">
+            <a href="https://doi.org/10.1016/j.ymgme.2024.108919" target="_blank">Read the publication ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-side">
+          <div class="num">03</div>
+          <div class="cat">Pure Mathematics</div>
+          <div class="venue">Northwestern Directed Reading Program<br>Oct 2023 – Jun 2024</div>
+          <div class="tags"><span>Combinatorics</span><span>Generating functions</span></div>
+        </div>
+        <div class="proj-main">
+          <h2>A Deep Dive in Combinatorics</h2>
+          <p>Examined generating functions to understand their implications within mathematics and beyond, working closely with a graduate mentor through the Directed Reading Program. Presented the findings to a group of peers to teach the material and gather feedback on the work.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>Jonah Rosenberg</h3>
+          <p class="tagline">Data Science &amp; Pure Mathematics at Northwestern University. Building models that make sense of messy data.</p>
+        </div>
+        <div class="col">
+          <div class="col-h">Pages</div>
+          <a href="about.html">About</a>
+          <a href="experience.html">Experience</a>
+          <a href="projects.html">Projects</a>
+          <a href="awards.html">Awards</a>
+        </div>
+        <div class="col">
+          <div class="col-h">Elsewhere</div>
+          <a href="mailto:jonahrosenberg2027@u.northwestern.edu">Email</a>
+          <a href="https://www.linkedin.com/in/jonah-rosenberg-abb2a2299/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/jonahrosenberg" target="_blank">GitHub</a>
+          <a href="assets/Jonah-Rosenberg-Resume.pdf" target="_blank">Résumé (PDF)</a>
+        </div>
+      </div>
+      <div class="colophon">
+        <span>© 2026 Jonah Rosenberg</span>
+        <span>Evanston, Illinois</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
