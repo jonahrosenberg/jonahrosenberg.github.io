@@ -3,30 +3,203 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About — Jonah Rosenberg</title>
-<link rel="stylesheet" href="site.css">
+<title>Experience — Jonah Rosenberg</title>
 <style>
-  .about-top { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: start; padding: 64px 0; }
-  .about-photo img { width: 100%; height: 540px; object-fit: cover; object-position: 50% 20%; border-radius: 4px; }
-  .about-photo .cap { font-family: var(--mono); font-size: 11px; color: var(--soft); margin-top: 12px; letter-spacing: 0.04em; }
-  .about-bio p { font-family: var(--serif); font-size: 23px; line-height: 1.5; color: var(--ink); margin-bottom: 22px; font-weight: 300; }
-  .about-bio p.small { font-family: var(--sans); font-size: 16.5px; line-height: 1.65; color: var(--ink-2); font-weight: 400; }
+/* ============================================================
+   Jonah Rosenberg — Personal Site
+   "The Editorial" design system
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
-  .dl { display: grid; grid-template-columns: 220px 1fr; gap: 30px 40px; }
-  .dl + .dl { margin-top: 40px; }
-  .dl dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); padding-top: 6px; }
-  .edu h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; }
-  .edu .deg { color: var(--ink-2); font-size: 16px; margin-top: 6px; }
-  .edu .meta { font-family: var(--mono); font-size: 12px; color: var(--soft); margin-top: 12px; display: flex; gap: 20px; flex-wrap: wrap; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chips span { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); border: 1px solid var(--line-2); padding: 5px 11px; border-radius: 999px; }
-  .skill-group { margin-bottom: 26px; }
-  .skill-group .h { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+:root {
+  --paper: #fbfaf8;
+  --paper-2: #f2f0ea;
+  --ink: #191816;
+  --ink-2: #3f3d39;
+  --soft: #6b6862;
+  --faint: #8f8b83;
+  --line: #e6e3dd;
+  --line-2: #d9d5cc;
+  --max: 1140px;
+  --serif: 'Newsreader', Georgia, serif;
+  --sans: 'Libre Franklin', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+
+/* ---------- Shared type helpers ---------- */
+.eyebrow {
+  font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--soft);
+}
+.mono { font-family: var(--mono); }
+.serif { font-family: var(--serif); }
+em { font-style: italic; }
+
+/* ---------- Top navigation ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: var(--max); margin: 0 auto; padding: 20px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.wm { font-family: var(--serif); font-size: 21px; letter-spacing: -0.01em; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.wm b { font-weight: 500; }
+.nav-links { display: flex; gap: 30px; align-items: center; }
+.nav-links a {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--soft); text-decoration: none;
+  position: relative; padding: 4px 0; transition: color .18s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.active { color: var(--ink); }
+.nav-links a.active::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -2px;
+  height: 1px; background: var(--ink);
+}
+.btn-pill {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
+  text-transform: uppercase; border: 1px solid var(--ink); padding: 9px 16px;
+  border-radius: 999px; color: var(--ink) !important; text-decoration: none;
+  transition: background .18s, color .18s;
+}
+.btn-pill:hover { background: var(--ink); color: var(--paper) !important; }
+.nav-toggle { display: none; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block; background: var(--ink); color: var(--paper);
+  text-decoration: none; padding: 13px 24px; border-radius: 999px;
+  font-size: 14px; font-weight: 500; transition: opacity .18s, transform .18s;
+}
+.btn:hover { opacity: .88; }
+.link-u { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; font-size: 15px; }
+.link-u:hover { opacity: .65; }
+
+/* ---------- Page header (interior pages) ---------- */
+.page-head { padding: 80px 0 36px; border-bottom: 1px solid var(--line); }
+.page-head .eyebrow { margin-bottom: 22px; }
+.page-head h1 {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6vw, 76px);
+  line-height: 1.02; letter-spacing: -0.02em;
+}
+.page-head .sub { margin-top: 24px; max-width: 620px; font-size: 18px; color: var(--ink-2); line-height: 1.6; }
+
+/* ---------- Section ---------- */
+.section { padding: 72px 0; }
+.section-2 { background: var(--paper-2); }
+.section-label {
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--soft); margin-bottom: 30px;
+  display: flex; align-items: center; gap: 14px;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+/* ---------- Index rows (selected work) ---------- */
+.idx-row {
+  display: grid; grid-template-columns: 52px 1fr auto; gap: 22px; align-items: baseline;
+  padding: 24px 0; border-top: 1px solid var(--line); text-decoration: none; color: inherit;
+  transition: padding-left .2s, background .2s;
+}
+.idx-row:hover { padding-left: 10px; }
+.idx-row .n { font-family: var(--mono); font-size: 13px; color: var(--soft); }
+.idx-row .t { font-family: var(--serif); font-size: clamp(22px, 2.5vw, 30px); line-height: 1.15; }
+.idx-row .t span { display: block; font-family: var(--sans); font-size: 14px; color: var(--soft); margin-top: 6px; line-height: 1.5; max-width: 560px; }
+.idx-row .m { font-family: var(--mono); font-size: 12px; color: var(--soft); text-align: right; white-space: nowrap; }
+.idx-row:last-of-type { border-bottom: 1px solid var(--line); }
+
+/* ---------- Cards ---------- */
+.cards { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.card { background: var(--paper); padding: 32px; }
+
+/* ---------- Footer ---------- */
+.footer { border-top: 1px solid var(--line); padding: 64px 0 48px; margin-top: 40px; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; align-items: start; }
+.footer h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; letter-spacing: -0.01em; margin-bottom: 14px; }
+.footer .tagline { color: var(--soft); max-width: 360px; font-size: 15px; }
+.footer .col-h { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 16px; }
+.footer .col a, .footer .col span { display: block; text-decoration: none; color: var(--ink-2); font-size: 15px; margin-bottom: 10px; }
+.footer .col a:hover { color: var(--ink); }
+.colophon {
+  margin-top: 54px; padding-top: 22px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; color: var(--faint);
+}
+
+/* ---------- Placeholder marker (for content Jonah will supply) ---------- */
+.todo {
+  display: inline-block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: #9a6a2e; background: #f6ecd9; border: 1px dashed #d9b97e;
+  padding: 2px 8px; border-radius: 4px; vertical-align: middle;
+}
+.placeholder-note { color: var(--faint); font-style: italic; }
+
+/* ---------- Reveal on load ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(14px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+  .reveal.d1 { animation-delay: .06s; }
+  .reveal.d2 { animation-delay: .12s; }
+  .reveal.d3 { animation-delay: .18s; }
+  .reveal.d4 { animation-delay: .24s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  body { font-size: 16px; }
+  .wrap, .nav-inner { padding-left: 24px; padding-right: 24px; }
+  .nav-links { display: none; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .idx-row { grid-template-columns: 36px 1fr; }
+  .idx-row .m { grid-column: 2; text-align: left; margin-top: 4px; }
+}
+
+  </style>
+<style>
+  .exp-item {
+    display: grid; grid-template-columns: 240px 1fr; gap: 40px;
+    padding: 46px 0; border-top: 1px solid var(--line);
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--line); }
+  .exp-meta .period { font-family: var(--mono); font-size: 13px; color: var(--ink); letter-spacing: 0.02em; }
+  .exp-meta .place { font-family: var(--mono); font-size: 12px; color: var(--soft); margin-top: 8px; letter-spacing: 0.04em; }
+  .exp-meta .tag { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); border: 1px solid var(--line-2); padding: 3px 9px; border-radius: 999px; }
+  .exp-body h2 { font-family: var(--serif); font-weight: 500; font-size: 30px; letter-spacing: -0.01em; line-height: 1.12; }
+  .exp-body .org { font-size: 15px; color: var(--soft); margin-top: 6px; margin-bottom: 22px; }
+  .exp-body ul { list-style: none; }
+  .exp-body li { position: relative; padding-left: 26px; margin-bottom: 14px; color: var(--ink-2); font-size: 16px; line-height: 1.6; max-width: 680px; }
+  .exp-body li::before { content: ''; position: absolute; left: 4px; top: 11px; width: 7px; height: 1px; background: var(--ink); }
+  .exp-roles { display: grid; gap: 18px; }
+  .exp-roles .role { padding-left: 26px; position: relative; }
+  .exp-roles .role::before { content: ''; position: absolute; left: 4px; top: 12px; width: 7px; height: 1px; background: var(--ink); }
+  .exp-roles .role .rt { font-weight: 600; font-size: 16px; }
+  .exp-roles .role .rt span { font-family: var(--mono); font-size: 11px; color: var(--soft); margin-left: 8px; letter-spacing: 0.04em; }
+  .exp-roles .role .rd { color: var(--ink-2); font-size: 15px; margin-top: 3px; }
+  .exp-roles .role .rc { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--soft); margin-top: 7px; }
+  .exp-roles .role .rc b { color: var(--ink); font-weight: 400; }
   @media (max-width: 860px) {
-    .about-top { grid-template-columns: 1fr; gap: 30px; }
-    .about-photo img { height: 420px; }
-    .dl { grid-template-columns: 1fr; gap: 10px 0; }
-    .dl dt { padding-top: 18px; }
+    .exp-item { grid-template-columns: 1fr; gap: 16px; padding: 34px 0; }
+    .exp-meta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .exp-meta .tag { margin-top: 0; }
   }
 </style>
 </head>
@@ -35,8 +208,8 @@
     <div class="nav-inner">
       <a class="wm" href="index.html">Jonah <b>Rosenberg</b></a>
       <div class="nav-links">
-        <a href="about.html" class="active">About</a>
-        <a href="experience.html">Experience</a>
+        <a href="about.html">About</a>
+        <a href="experience.html" class="active">Experience</a>
         <a href="projects.html">Projects</a>
         <a href="interests.html">Interests</a>
         <a href="contact.html">Contact</a>
@@ -47,85 +220,171 @@
 
   <header class="page-head">
     <div class="wrap">
-      <div class="eyebrow">About</div>
-      <h1>I came here<br>to predict things.</h1>
+      <div class="eyebrow">Experience</div>
+      <h1>Where I've<br>put it to work.</h1>
+      <p class="sub">Data and operations work across economic consulting and the airline industry, plus ongoing leadership and teaching at Northwestern.</p>
     </div>
   </header>
 
-  <section class="wrap about-top">
-    <div class="about-photo">
-      <img src="assets/jonah-headshot.jpg" alt="Jonah Rosenberg">
-      <div class="cap">Jonah Rosenberg · Evanston, IL</div>
-    </div>
-    <div class="about-bio">
-      <p>That was the whole idea when I chose data science at Northwestern — and several years in, the instinct finally has a name: machine learning.</p>
-      <p class="small">This fall I'm writing a senior thesis for honors on a change I'm building for R users who work with the tidymodels framework. I didn't arrive a mathematician, though. I fell for pure math in my very first college course, for one reason: unlike high school, you finally get to sit with a hard problem and really struggle with it. That love took me to Budapest Semesters in Mathematics — studying under some of Europe's best — and through multiple Directed Reading Programs.</p>
-      <p class="small">What ties it together is a love of problems you can solve with organization, where the right structure turns noise into something clear. It's the thread through two summers modeling operations at American Airlines, an internship this summer at Bates White, the genetics paper I co-authored, and the hours I spend teaching calculus and data science to other students.</p>
-    </div>
-  </section>
-
-  <section class="section section-2">
-    <div class="wrap">
-      <div class="section-label">Education</div>
-      <div class="dl">
-        <dt>University</dt>
-        <dd class="edu">
-          <h3>Northwestern University</h3>
-          <div class="deg">B.A. in Data Science &amp; Pure Mathematics · Minor in Jewish Studies</div>
-          <div class="meta"><span>Evanston, IL</span><span>Expected June 2027</span><span>GPA 3.97 / 4.0</span><span>Dean's List — 7/7 quarters</span></div>
-        </dd>
-      </div>
-      <div class="dl">
-        <dt>Selected coursework</dt>
-        <dd>
-          <div class="chips">
-            <span>Abstract Algebra I–III</span><span>Linear Algebra</span><span>Mathematical Analysis</span><span>Probability I–II</span>
-            <span>Number Theory</span><span>Combinatorics</span><span>Quantum Symmetry</span>
-            <span>Data Science in R I–III</span><span>Data Science Project</span><span>Advanced Machine Learning</span><span>Regression Analysis</span>
-            <span>Statistics in R &amp; Python</span><span>Information Management</span>
-          </div>
-        </dd>
-      </div>
-      <div class="dl">
-        <dt>High school</dt>
-        <dd class="edu">
-          <h3>Taylor Allderdice High School</h3>
-          <div class="deg">High School Diploma · Valedictorian</div>
-          <div class="meta"><span>Pittsburgh, PA</span><span>Graduated June 2023</span><span>GPA 4.0 / 4.0</span></div>
-        </dd>
-      </div>
-      <div class="dl">
-        <dt>Activities</dt>
-        <dd>
-          <div class="chips">
-            <span>Orchestra — Principal Cellist</span><span>Speech &amp; Debate — Captain</span><span>Varsity Cross Country</span><span>Varsity Track</span>
-            <span>Young Judaea Midwest Regional Board</span><span>Tour Guide</span><span>National Honor Society</span><span>Data Jam</span><span>Math League</span><span>Amnesty International</span>
-          </div>
-        </dd>
-      </div>
-    </div>
-  </section>
-
   <section class="section">
     <div class="wrap">
-      <div class="dl">
-        <dt>Skills &amp; tools</dt>
-        <dd>
-          <div class="skill-group">
-            <div class="h">Languages &amp; tools</div>
-            <div class="chips">
-              <span>R</span><span>Python</span><span>SQL</span><span>Tableau</span><span>Alteryx</span>
-              <span>VBA</span><span>HTML</span><span>Excel</span><span>PowerPoint</span><span>Azure</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <div class="h">Spoken languages</div>
-            <div class="chips">
-              <span>English — Native</span><span>Spanish — Proficient</span><span>Hebrew — Basic</span><span>Hungarian — Basic</span>
-            </div>
-          </div>
-        </dd>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">Summer 2026</div>
+          <div class="place">Economic Consulting</div>
+          <span class="tag">Internship</span>
+        </div>
+        <div class="exp-body">
+          <h2>Summer Consultant</h2>
+          <div class="org">Bates White Economic Consulting</div>
+        </div>
       </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">Jun – Aug 2025</div>
+          <div class="place">Dallas, TX</div>
+          <span class="tag">Internship</span>
+        </div>
+        <div class="exp-body">
+          <h2>Workforce Planning Intern</h2>
+          <div class="org">American Airlines</div>
+          <ul>
+            <li>Automated the station-profile process for analysts on the Workforce Planning team, freeing up our highest-skilled team members for higher-value work.</li>
+            <li>Used data engineering to consolidate raw staffing outputs into a unified data table in Azure that any AA team member can pull from.</li>
+            <li>Built visualizations comparing staffing allocations in ways that were previously impossible — or painfully manual — with the existing infrastructure.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">Jun – Aug 2024</div>
+          <div class="place">Charlotte, NC</div>
+          <span class="tag">Internship</span>
+        </div>
+        <div class="exp-body">
+          <h2>Hub &amp; Gateway Operations Strategy Intern</h2>
+          <div class="org">American Airlines</div>
+          <ul>
+            <li>Pulled data with SQL to model historical checked-baggage volume, predicting baggage-runner demand to staff hubs optimally.</li>
+            <li>Modeled schedule degradation with machine learning in Alteryx, predicting delays from 40+ independent variables.</li>
+            <li>Built a cost-benefit analysis in SQL and Tableau to find the threshold where single-agent boarding saves money, weighing the trade-off against efficiency.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">2023 – Present</div>
+          <div class="place">Evanston, IL</div>
+          <span class="tag">Leadership</span>
+        </div>
+        <div class="exp-body">
+          <h2>Jewish Leadership on Campus</h2>
+          <div class="org">Northwestern Hillel</div>
+          <div class="exp-roles">
+            <div class="role">
+              <div class="rt">President <span>2026 –</span></div>
+              <div class="rd">Recently appointed to lead Hillel's student executive board — setting vision and guiding programming, outreach, and the leadership team across Northwestern's center for Jewish life.</div>
+            </div>
+            <div class="role">
+              <div class="rt">Kadima President <span>2025 – 26</span></div>
+              <div class="rd">Led Kadima, Hillel's social-justice organization, directing its initiatives and programming.</div>
+            </div>
+            <div class="role">
+              <div class="rt">Upperclassman Outreach Co-Chair <span>2025 – 26</span></div>
+              <div class="rd">Fostered engagement among second-, third-, and fourth-year students: ran the Hillel Buddy Program (a “big/little” mentorship initiative), coordinated 21+ programming like Senior Shabbat and off-campus outings, and led direct outreach — coffee chats and personal invitations to major events like Latkepalooza and Dillo Shabbat.</div>
+            </div>
+            <div class="role">
+              <div class="rt">First-Year Outreach Co-Chair (FYSH) <span>2024 – 25</span></div>
+              <div class="rd">Engaged freshmen and transfer students through events from the “Schmooze” welcome to Cubs games and Lakefill hangouts; recruited and led a committee of first-years and ran weekly coffee chats to bring new students into Hillel.</div>
+            </div>
+            <div class="role">
+              <div class="rt">First-Year Students at Hillel (FYSH) <span>2023 – 24</span></div>
+              <div class="rd">Got involved as a first-year on the FYSH committee, helping plan and promote events for incoming Jewish students.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">2024 – Present</div>
+          <div class="place">Evanston, IL</div>
+          <span class="tag">Teaching</span>
+        </div>
+        <div class="exp-body">
+          <h2>Teaching &amp; Tutoring</h2>
+          <div class="org">Northwestern University</div>
+          <div class="exp-roles">
+            <div class="role">
+              <div class="rt">Mathematics TA <span>2025 –</span></div>
+              <div class="rd">Host office hours, grade exams, and lead weekly discussions with practice problems and solutions.</div>
+              <div class="rc">Courses · <b>MATH 228-1</b></div>
+            </div>
+            <div class="role">
+              <div class="rt">Data Science TA <span>2025 –</span></div>
+              <div class="rd">Help students on course projects — finding datasets and building models with tidymodels — during office hours.</div>
+              <div class="rc">Courses · <b>STAT 301-2 · 301-3 · 362</b></div>
+            </div>
+            <div class="role">
+              <div class="rt">ASLA Senior Leader <span>2026 –</span></div>
+              <div class="rd">Coordinate all PGSG leaders to workshop new strategies for our sessions.</div>
+            </div>
+            <div class="role">
+              <div class="rt">ASLA PGSG Leader <span>2024 –</span></div>
+              <div class="rd">Lead a Peer-Guided Study Group, guiding undergraduates through course material in collaborative, group-based sessions.</div>
+              <div class="rc">Courses · <b>MATH 230-1</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">2024 – 25</div>
+          <div class="place">Evanston, IL</div>
+          <span class="tag">Leadership</span>
+        </div>
+        <div class="exp-body">
+          <h2>Fundraising Chair</h2>
+          <div class="org">Northwestern Club Track &amp; Field</div>
+          <ul>
+            <li>Led fundraising efforts for the club track team, organizing initiatives to support travel, equipment, and competition costs.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">Jun – Aug 2023</div>
+          <div class="place">Waupaca, WI</div>
+          <span class="tag">Leadership</span>
+        </div>
+        <div class="exp-body">
+          <h2>Camp Counselor</h2>
+          <div class="org">Young Judaea Midwest</div>
+          <ul>
+            <li>Spearheaded the development of educational programming to promote conversation around diverse viewpoints surrounding Judaism and Israel.</li>
+            <li>Guided campers as a counselor to inspire the next generation of Jewish leaders.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">May 2020 – Sep 2023</div>
+          <div class="place">Pittsburgh, PA</div>
+          <span class="tag">Part-time</span>
+        </div>
+        <div class="exp-body">
+          <h2>Barista</h2>
+          <div class="org">Kung Fu Tea</div>
+        </div>
+      </div>
+
     </div>
   </section>
 
