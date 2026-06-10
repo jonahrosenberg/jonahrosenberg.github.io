@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experience — Jonah Rosenberg</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  .exp-item {
+    display: grid; grid-template-columns: 240px 1fr; gap: 40px;
+    padding: 46px 0; border-top: 1px solid var(--line);
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--line); }
+  .exp-meta .period { font-family: var(--mono); font-size: 13px; color: var(--ink); letter-spacing: 0.02em; }
+  .exp-meta .place { font-family: var(--mono); font-size: 12px; color: var(--soft); margin-top: 8px; letter-spacing: 0.04em; }
+  .exp-meta .tag { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); border: 1px solid var(--line-2); padding: 3px 9px; border-radius: 999px; }
+  .exp-body h2 { font-family: var(--serif); font-weight: 500; font-size: 30px; letter-spacing: -0.01em; line-height: 1.12; }
+  .exp-body .org { font-size: 15px; color: var(--soft); margin-top: 6px; margin-bottom: 22px; }
+  .exp-body ul { list-style: none; }
+  .exp-body li { position: relative; padding-left: 26px; margin-bottom: 14px; color: var(--ink-2); font-size: 16px; line-height: 1.6; max-width: 680px; }
+  .exp-body li::before { content: ''; position: absolute; left: 4px; top: 11px; width: 7px; height: 1px; background: var(--ink); }
+  .exp-roles { display: grid; gap: 18px; }
+  .exp-roles .role { padding-left: 26px; position: relative; }
+  .exp-roles .role::before { content: ''; position: absolute; left: 4px; top: 12px; width: 7px; height: 1px; background: var(--ink); }
+  .exp-roles .role .rt { font-weight: 600; font-size: 16px; }
+  .exp-roles .role .rt span { font-family: var(--mono); font-size: 11px; color: var(--soft); margin-left: 8px; letter-spacing: 0.04em; }
+  .exp-roles .role .rd { color: var(--ink-2); font-size: 15px; margin-top: 3px; }
+  .exp-roles .role .rc { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--soft); margin-top: 7px; }
+  .exp-roles .role .rc b { color: var(--ink); font-weight: 400; }
+  @media (max-width: 860px) {
+    .exp-item { grid-template-columns: 1fr; gap: 16px; padding: 34px 0; }
+    .exp-meta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .exp-meta .tag { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="wm" href="index.html">Jonah <b>Rosenberg</b></a>
+      <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="experience.html" class="active">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="interests.html">Interests</a>
+        <a href="contact.html">Contact</a>
+        <a href="assets/Jonah-Rosenberg-Resume.pdf" target="_blank" class="btn-pill">Résumé ↓</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-head">
+    <div class="wrap">
+      <div class="eyebrow">Experience</div>
+      <h1>Where I've<br>put it to work.</h1>
+      <p class="sub">Data and operations work across economic consulting and the airline industry, plus ongoing leadership and teaching at Northwestern.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">Summer 2026</div>
+          <div class="place">Economic Consulting</div>
+          <span class="tag">Internship</span>
+        </div>
+        <div class="exp-body">
+          <h2>Summer Consultant</h2>
+          <div class="org">Bates White Economic Consulting</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">Jun – Aug 2025</div>
+          <div class="place">Dallas, TX</div>
+          <span class="tag">Internship</span>
+        </div>
+        <div class="exp-body">
+          <h2>Workforce Planning Intern</h2>
+          <div class="org">American Airlines</div>
+          <ul>
+            <li>Automated the station-profile process for analysts on the Workforce Planning team, freeing up our highest-skilled team members for higher-value work.</li>
+            <li>Used data engineering to consolidate raw staffing outputs into a unified data table in Azure that any AA team member can pull from.</li>
+            <li>Built visualizations comparing staffing allocations in ways that were previously impossible — or painfully manual — with the existing infrastructure.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">Jun – Aug 2024</div>
+          <div class="place">Charlotte, NC</div>
+          <span class="tag">Internship</span>
+        </div>
+        <div class="exp-body">
+          <h2>Hub &amp; Gateway Operations Strategy Intern</h2>
+          <div class="org">American Airlines</div>
+          <ul>
+            <li>Pulled data with SQL to model historical checked-baggage volume, predicting baggage-runner demand to staff hubs optimally.</li>
+            <li>Modeled schedule degradation with machine learning in Alteryx, predicting delays from 40+ independent variables.</li>
+            <li>Built a cost-benefit analysis in SQL and Tableau to find the threshold where single-agent boarding saves money, weighing the trade-off against efficiency.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">2023 – Present</div>
+          <div class="place">Evanston, IL</div>
+          <span class="tag">Leadership</span>
+        </div>
+        <div class="exp-body">
+          <h2>Jewish Leadership on Campus</h2>
+          <div class="org">Northwestern Hillel</div>
+          <div class="exp-roles">
+            <div class="role">
+              <div class="rt">President <span>2026 –</span></div>
+              <div class="rd">Recently appointed to lead Hillel's student executive board — setting vision and guiding programming, outreach, and the leadership team across Northwestern's center for Jewish life.</div>
+            </div>
+            <div class="role">
+              <div class="rt">Kadima President <span>2025 – 26</span></div>
+              <div class="rd">Led Kadima, Hillel's social-justice organization, directing its initiatives and programming.</div>
+            </div>
+            <div class="role">
+              <div class="rt">Upperclassman Outreach Co-Chair <span>2025 – 26</span></div>
+              <div class="rd">Fostered engagement among second-, third-, and fourth-year students: ran the Hillel Buddy Program (a “big/little” mentorship initiative), coordinated 21+ programming like Senior Shabbat and off-campus outings, and led direct outreach — coffee chats and personal invitations to major events like Latkepalooza and Dillo Shabbat.</div>
+            </div>
+            <div class="role">
+              <div class="rt">First-Year Outreach Co-Chair (FYSH) <span>2024 – 25</span></div>
+              <div class="rd">Engaged freshmen and transfer students through events from the “Schmooze” welcome to Cubs games and Lakefill hangouts; recruited and led a committee of first-years and ran weekly coffee chats to bring new students into Hillel.</div>
+            </div>
+            <div class="role">
+              <div class="rt">First-Year Students at Hillel (FYSH) <span>2023 – 24</span></div>
+              <div class="rd">Got involved as a first-year on the FYSH committee, helping plan and promote events for incoming Jewish students.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">2024 – Present</div>
+          <div class="place">Evanston, IL</div>
+          <span class="tag">Teaching</span>
+        </div>
+        <div class="exp-body">
+          <h2>Teaching &amp; Tutoring</h2>
+          <div class="org">Northwestern University</div>
+          <div class="exp-roles">
+            <div class="role">
+              <div class="rt">Mathematics TA <span>2025 –</span></div>
+              <div class="rd">Host office hours, grade exams, and lead weekly discussions with practice problems and solutions.</div>
+              <div class="rc">Courses · <b>MATH 228-1</b></div>
+            </div>
+            <div class="role">
+              <div class="rt">Data Science TA <span>2025 –</span></div>
+              <div class="rd">Help students on course projects — finding datasets and building models with tidymodels — during office hours.</div>
+              <div class="rc">Courses · <b>STAT 301-2 · 301-3 · 362</b></div>
+            </div>
+            <div class="role">
+              <div class="rt">ASLA Senior Leader <span>2026 –</span></div>
+              <div class="rd">Coordinate all PGSG leaders to workshop new strategies for our sessions.</div>
+            </div>
+            <div class="role">
+              <div class="rt">ASLA PGSG Leader <span>2024 –</span></div>
+              <div class="rd">Lead a Peer-Guided Study Group, guiding undergraduates through course material in collaborative, group-based sessions.</div>
+              <div class="rc">Courses · <b>MATH 230-1</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">2024 – 25</div>
+          <div class="place">Evanston, IL</div>
+          <span class="tag">Leadership</span>
+        </div>
+        <div class="exp-body">
+          <h2>Fundraising Chair</h2>
+          <div class="org">Northwestern Club Track &amp; Field</div>
+          <ul>
+            <li>Led fundraising efforts for the club track team, organizing initiatives to support travel, equipment, and competition costs.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">Jun – Aug 2023</div>
+          <div class="place">Waupaca, WI</div>
+          <span class="tag">Leadership</span>
+        </div>
+        <div class="exp-body">
+          <h2>Camp Counselor</h2>
+          <div class="org">Young Judaea Midwest</div>
+          <ul>
+            <li>Spearheaded the development of educational programming to promote conversation around diverse viewpoints surrounding Judaism and Israel.</li>
+            <li>Guided campers as a counselor to inspire the next generation of Jewish leaders.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="period">May 2020 – Sep 2023</div>
+          <div class="place">Pittsburgh, PA</div>
+          <span class="tag">Part-time</span>
+        </div>
+        <div class="exp-body">
+          <h2>Barista</h2>
+          <div class="org">Kung Fu Tea</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>Jonah Rosenberg</h3>
+          <p class="tagline">Data Science &amp; Pure Mathematics at Northwestern University.</p>
+        </div>
+        <div class="col">
+          <div class="col-h">Pages</div>
+          <a href="about.html">About</a>
+          <a href="experience.html">Experience</a>
+          <a href="projects.html">Projects</a>
+          <a href="interests.html">Interests</a>
+        </div>
+        <div class="col">
+          <div class="col-h">Elsewhere</div>
+          <a href="mailto:jonahrosenberg2027@u.northwestern.edu">Email</a>
+          <a href="https://www.linkedin.com/in/jonah-rosenberg-abb2a2299/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/jonahrosenberg" target="_blank">GitHub</a>
+          <a href="assets/Jonah-Rosenberg-Resume.pdf" target="_blank">Résumé (PDF)</a>
+        </div>
+      </div>
+      <div class="colophon">
+        <span>© 2026 Jonah Rosenberg</span>
+        <span>Evanston, Illinois</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

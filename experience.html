@@ -3,26 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact — Jonah Rosenberg</title>
+<title>About — Jonah Rosenberg</title>
 <link rel="stylesheet" href="site.css">
 <style>
-  .contact-hero { padding: 70px 0 50px; }
-  .contact-hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 7vw, 92px); line-height: 1.0; letter-spacing: -0.025em; }
-  .contact-hero .lede { margin-top: 28px; max-width: 560px; font-size: 19px; line-height: 1.6; color: var(--ink-2); }
-  .contact-list { border-top: 1px solid var(--line); margin-top: 18px; }
-  .crow {
-    display: grid; grid-template-columns: 200px 1fr auto; gap: 28px; align-items: center;
-    padding: 26px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit;
-    transition: padding-left .2s;
-  }
-  .crow:hover { padding-left: 10px; }
-  .crow .k { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
-  .crow .v { font-family: var(--serif); font-size: clamp(22px, 2.6vw, 30px); }
-  .crow .go { font-family: var(--mono); font-size: 16px; color: var(--soft); }
-  .crow:hover .go { color: var(--ink); }
+  .about-top { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: start; padding: 64px 0; }
+  .about-photo img { width: 100%; height: 540px; object-fit: cover; object-position: 50% 20%; border-radius: 4px; }
+  .about-photo .cap { font-family: var(--mono); font-size: 11px; color: var(--soft); margin-top: 12px; letter-spacing: 0.04em; }
+  .about-bio p { font-family: var(--serif); font-size: 23px; line-height: 1.5; color: var(--ink); margin-bottom: 22px; font-weight: 300; }
+  .about-bio p.small { font-family: var(--sans); font-size: 16.5px; line-height: 1.65; color: var(--ink-2); font-weight: 400; }
+
+  .dl { display: grid; grid-template-columns: 220px 1fr; gap: 30px 40px; }
+  .dl + .dl { margin-top: 40px; }
+  .dl dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); padding-top: 6px; }
+  .edu h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; }
+  .edu .deg { color: var(--ink-2); font-size: 16px; margin-top: 6px; }
+  .edu .meta { font-family: var(--mono); font-size: 12px; color: var(--soft); margin-top: 12px; display: flex; gap: 20px; flex-wrap: wrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); border: 1px solid var(--line-2); padding: 5px 11px; border-radius: 999px; }
+  .skill-group { margin-bottom: 26px; }
+  .skill-group .h { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
   @media (max-width: 860px) {
-    .crow { grid-template-columns: 1fr auto; gap: 6px 16px; }
-    .crow .k { grid-column: 1 / -1; }
+    .about-top { grid-template-columns: 1fr; gap: 30px; }
+    .about-photo img { height: 420px; }
+    .dl { grid-template-columns: 1fr; gap: 10px 0; }
+    .dl dt { padding-top: 18px; }
   }
 </style>
 </head>
@@ -31,48 +35,96 @@
     <div class="nav-inner">
       <a class="wm" href="index.html">Jonah <b>Rosenberg</b></a>
       <div class="nav-links">
-        <a href="about.html">About</a>
+        <a href="about.html" class="active">About</a>
         <a href="experience.html">Experience</a>
         <a href="projects.html">Projects</a>
-        <a href="awards.html">Awards</a>
-        <a href="contact.html" class="active">Contact</a>
+        <a href="interests.html">Interests</a>
+        <a href="contact.html">Contact</a>
         <a href="assets/Jonah-Rosenberg-Resume.pdf" target="_blank" class="btn-pill">Résumé ↓</a>
       </div>
     </div>
   </nav>
 
-  <header class="wrap contact-hero">
-    <div class="eyebrow" style="margin-bottom:24px;">Contact</div>
-    <h1>Let's talk.</h1>
-    <p class="lede">I'm always glad to connect — whether you want to talk data and math, compare marathon routes, or just say hello. The fastest way to reach me is email.</p>
+  <header class="page-head">
+    <div class="wrap">
+      <div class="eyebrow">About</div>
+      <h1>I came here<br>to predict things.</h1>
+    </div>
   </header>
 
-  <section class="wrap">
-    <div class="contact-list">
-      <a class="crow" href="mailto:jonahrosenberg2027@u.northwestern.edu">
-        <span class="k">Email</span>
-        <span class="v">jonahrosenberg2027@u.northwestern.edu</span>
-        <span class="go">↗</span>
-      </a>
-      <a class="crow" href="https://www.linkedin.com/in/jonah-rosenberg-abb2a2299/" target="_blank">
-        <span class="k">LinkedIn</span>
-        <span class="v">in/jonah-rosenberg</span>
-        <span class="go">↗</span>
-      </a>
-      <a class="crow" href="https://github.com/jonahrosenberg" target="_blank">
-        <span class="k">GitHub</span>
-        <span class="v">@jonahrosenberg</span>
-        <span class="go">↗</span>
-      </a>
-      <a class="crow" href="assets/Jonah-Rosenberg-Resume.pdf" target="_blank">
-        <span class="k">Résumé</span>
-        <span class="v">Download PDF</span>
-        <span class="go">↓</span>
-      </a>
-      <div class="crow" style="cursor:default;">
-        <span class="k">Based in</span>
-        <span class="v">Evanston, Illinois</span>
-        <span class="go"></span>
+  <section class="wrap about-top">
+    <div class="about-photo">
+      <img src="assets/jonah-headshot.jpg" alt="Jonah Rosenberg">
+      <div class="cap">Jonah Rosenberg · Evanston, IL</div>
+    </div>
+    <div class="about-bio">
+      <p>That was the whole idea when I chose data science at Northwestern — and several years in, the instinct finally has a name: machine learning.</p>
+      <p class="small">This fall I'm writing a senior thesis for honors on a change I'm building for R users who work with the tidymodels framework. I didn't arrive a mathematician, though. I fell for pure math in my very first college course, for one reason: unlike high school, you finally get to sit with a hard problem and really struggle with it. That love took me to Budapest Semesters in Mathematics — studying under some of Europe's best — and through multiple Directed Reading Programs.</p>
+      <p class="small">What ties it together is a love of problems you can solve with organization, where the right structure turns noise into something clear. It's the thread through two summers modeling operations at American Airlines, an internship this summer at Bates White, the genetics paper I co-authored, and the hours I spend teaching calculus and data science to other students.</p>
+    </div>
+  </section>
+
+  <section class="section section-2">
+    <div class="wrap">
+      <div class="section-label">Education</div>
+      <div class="dl">
+        <dt>University</dt>
+        <dd class="edu">
+          <h3>Northwestern University</h3>
+          <div class="deg">B.A. in Data Science &amp; Pure Mathematics · Minor in Jewish Studies</div>
+          <div class="meta"><span>Evanston, IL</span><span>Expected June 2027</span><span>GPA 3.97 / 4.0</span><span>Dean's List — 7/7 quarters</span></div>
+        </dd>
+      </div>
+      <div class="dl">
+        <dt>Selected coursework</dt>
+        <dd>
+          <div class="chips">
+            <span>Abstract Algebra I–III</span><span>Linear Algebra</span><span>Mathematical Analysis</span><span>Probability I–II</span>
+            <span>Number Theory</span><span>Combinatorics</span><span>Quantum Symmetry</span>
+            <span>Data Science in R I–III</span><span>Data Science Project</span><span>Advanced Machine Learning</span><span>Regression Analysis</span>
+            <span>Statistics in R &amp; Python</span><span>Information Management</span>
+          </div>
+        </dd>
+      </div>
+      <div class="dl">
+        <dt>High school</dt>
+        <dd class="edu">
+          <h3>Taylor Allderdice High School</h3>
+          <div class="deg">High School Diploma · Valedictorian</div>
+          <div class="meta"><span>Pittsburgh, PA</span><span>Graduated June 2023</span><span>GPA 4.0 / 4.0</span></div>
+        </dd>
+      </div>
+      <div class="dl">
+        <dt>Activities</dt>
+        <dd>
+          <div class="chips">
+            <span>Orchestra — Principal Cellist</span><span>Speech &amp; Debate — Captain</span><span>Varsity Cross Country</span><span>Varsity Track</span>
+            <span>Young Judaea Midwest Regional Board</span><span>Tour Guide</span><span>National Honor Society</span><span>Data Jam</span><span>Math League</span><span>Amnesty International</span>
+          </div>
+        </dd>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="dl">
+        <dt>Skills &amp; tools</dt>
+        <dd>
+          <div class="skill-group">
+            <div class="h">Languages &amp; tools</div>
+            <div class="chips">
+              <span>R</span><span>Python</span><span>SQL</span><span>Tableau</span><span>Alteryx</span>
+              <span>VBA</span><span>HTML</span><span>Excel</span><span>PowerPoint</span><span>Azure</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="h">Spoken languages</div>
+            <div class="chips">
+              <span>English — Native</span><span>Spanish — Proficient</span><span>Hebrew — Basic</span><span>Hungarian — Basic</span>
+            </div>
+          </div>
+        </dd>
       </div>
     </div>
   </section>
@@ -82,14 +134,14 @@
       <div class="footer-grid">
         <div>
           <h3>Jonah Rosenberg</h3>
-          <p class="tagline">Data Science &amp; Pure Mathematics at Northwestern University. Building models that make sense of messy data.</p>
+          <p class="tagline">Data Science &amp; Pure Mathematics at Northwestern University.</p>
         </div>
         <div class="col">
           <div class="col-h">Pages</div>
           <a href="about.html">About</a>
           <a href="experience.html">Experience</a>
           <a href="projects.html">Projects</a>
-          <a href="awards.html">Awards</a>
+          <a href="interests.html">Interests</a>
         </div>
         <div class="col">
           <div class="col-h">Elsewhere</div>
