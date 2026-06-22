@@ -11,8 +11,8 @@ experience.html   Experience
 projects.html     Projects & Publications
 interests.html    Interests
 contact.html      Contact
-assets/           Headshot, portrait, résumé PDF
-reports/          Self-contained HTML project reports linked from Projects
+assets/           Headshot, portrait, résumé PDF, marathon photo, JWSH 339 paper PDF
+reports/          Self-contained HTML project reports + the embedded JWSH 339 paper viewer
 .nojekyll         Tells GitHub Pages to serve files exactly as-is
 ```
 

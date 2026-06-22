@@ -173,11 +173,15 @@ em { font-style: italic; }
   .idx-row .m { grid-column: 2; text-align: left; margin-top: 4px; }
 }
 
-  </style>
+</style>
 <style>
   .life-feature .eyebrow { margin-bottom: 18px; }
   .life-feature h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4.2vw, 50px); line-height: 1.04; letter-spacing: -0.02em; }
   .life-feature p { margin-top: 20px; max-width: 600px; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+  .run-feature { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; }
+  .run-photo { position: relative; }
+  .run-photo img { width: 100%; height: 520px; object-fit: cover; object-position: 50% 30%; border-radius: 4px; }
+  .run-photo .cap { font-family: var(--mono); font-size: 11px; color: var(--soft); margin-top: 12px; letter-spacing: 0.04em; }
   .continents { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
   .continents span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--soft); border: 1px solid var(--line-2); padding: 5px 11px; border-radius: 999px; }
   .continents span.done { background: var(--ink); color: var(--paper); border-color: var(--ink); }
@@ -188,6 +192,8 @@ em { font-style: italic; }
   .life-grid .item h4 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 12px 0 8px; line-height: 1.15; }
   .life-grid .item p { font-size: 15px; color: var(--ink-2); line-height: 1.55; }
   @media (max-width: 860px) {
+    .run-feature { grid-template-columns: 1fr; gap: 30px; }
+    .run-photo img { height: 440px; }
     .life-grid { grid-template-columns: 1fr; }
   }
 </style>
@@ -217,12 +223,18 @@ em { font-style: italic; }
 
   <section class="section">
     <div class="wrap">
-      <div class="life-feature">
-        <div class="eyebrow">The long run</div>
-        <h3>Four marathons down.<br>Every continent to go.</h3>
-        <p>Distance running is my reset button and my favorite kind of hard. I'm a four-time marathoner working toward a standing goal: crossing a finish line on all seven continents — two down, five to go.</p>
-        <div class="continents">
-          <span class="done">North America</span><span>South America</span><span class="done">Europe</span><span>Africa</span><span>Asia</span><span>Australia</span><span>Antarctica</span>
+      <div class="life-feature run-feature">
+        <div>
+          <div class="eyebrow">The long run</div>
+          <h3>Four marathons down.<br>Every continent to go.</h3>
+          <p>Distance running is my reset button and my favorite kind of hard. I'm a four-time marathoner working toward a standing goal: crossing a finish line on all seven continents — two down, five to go.</p>
+          <div class="continents">
+            <span class="done">North America</span><span>South America</span><span class="done">Europe</span><span>Africa</span><span>Asia</span><span>Australia</span><span>Antarctica</span>
+          </div>
+        </div>
+        <div class="run-photo">
+          <img src="assets/koln-marathon.jpg" alt="Jonah running the Cologne Marathon in a Northwestern singlet">
+          <div class="cap">Generali Köln Marathon · Cologne, Germany</div>
         </div>
       </div>
       <div class="life-grid">

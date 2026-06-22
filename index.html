@@ -174,7 +174,7 @@ em { font-style: italic; }
   .idx-row .m { grid-column: 2; text-align: left; margin-top: 4px; }
 }
 
-  </style>
+</style>
 <style>
   .hero { padding: 72px 0 64px; }
   .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: center; }
@@ -194,6 +194,12 @@ em { font-style: italic; }
 
   .elsewhere { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; }
   .elsewhere h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -0.01em; line-height: 1.1; }
+
+  .idx-row { position: relative; }
+  .idx-row .idx-link { position: absolute; inset: 0; z-index: 0; }
+  .idx-actions { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; position: relative; z-index: 1; }
+  .idx-actions a { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-2); padding-bottom: 3px; transition: border-color .2s; }
+  .idx-actions a:hover { border-color: var(--ink); }
 
   @media (max-width: 860px) {
     .hero-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -249,27 +255,42 @@ em { font-style: italic; }
   <section class="section">
     <div class="wrap">
       <div class="section-label">Selected work</div>
-      <a class="idx-row" href="projects.html">
+      <div class="idx-row">
+        <a class="idx-link" href="projects.html" aria-label="Access to Care in Gaucher Disease — see in Projects"></a>
         <span class="n">01</span>
         <span class="t">Access to Care in Gaucher Disease
           <span>Statistical analysis of patient survey data, published in <em>Molecular Genetics and Metabolism</em>.</span>
+          <span class="idx-actions">
+            <a href="https://doi.org/10.1016/j.ymgme.2024.108919" target="_blank">Read the publication ↗</a>
+          </span>
         </span>
         <span class="m">Publication<br>2025</span>
-      </a>
-      <a class="idx-row" href="projects.html">
+      </div>
+      <div class="idx-row">
+        <a class="idx-link" href="projects.html" aria-label="An Autoresearch Loop for Passenger Satisfaction — see in Projects"></a>
         <span class="n">02</span>
         <span class="t">An Autoresearch Loop for Passenger Satisfaction
           <span>An agentic ML loop that iteratively beats hand-tuned baselines — written up as a NeurIPS-format paper.</span>
+          <span class="idx-actions">
+            <a href="https://github.com/jonahrosenberg/stat-390-project" target="_blank">GitHub ↗</a>
+            <a href="https://github.com/jonahrosenberg/stat-390-project/blob/main/final-report.pdf" target="_blank">Paper ↗</a>
+            <a href="https://github.com/jonahrosenberg/stat-390-project/blob/main/presentation.pdf" target="_blank">Slides ↗</a>
+          </span>
         </span>
         <span class="m">Machine Learning<br>2026</span>
-      </a>
-      <a class="idx-row" href="projects.html">
+      </div>
+      <div class="idx-row">
+        <a class="idx-link" href="projects.html" aria-label="Which Regular n-gons Are Constructible? — see in Projects"></a>
         <span class="n">03</span>
         <span class="t">Which Regular n-gons Are Constructible?
           <span>A Galois-theory proof of the Gauss–Wantzel theorem on compass-and-straightedge construction.</span>
+          <span class="idx-actions">
+            <a href="https://github.com/jonahrosenberg/bsm-drp" target="_blank">GitHub ↗</a>
+            <a href="https://github.com/jonahrosenberg/bsm-drp/blob/main/BSM_DRP.pdf" target="_blank">Paper ↗</a>
+          </span>
         </span>
         <span class="m">Pure Math<br>2025</span>
-      </a>
+      </div>
     </div>
   </section>
 
